@@ -1,0 +1,1355 @@
+==============================================================================================================
+Risk assessment - Fase B (interna) - Microsoft Windows 11 Home 25H2 build 26200
+Avvio: 2026-10-21T10:28:46
+==============================================================================================================
+
+
+RIEPILOGO
+---------
+Sistema analizzato: Microsoft Windows 11 Home 25H2 build 26200. Avvio: 2026-10-21T10:28:46.
+
+Priorita'      | Finding
+---------------+--------
+P1 - Immediata | 1
+P2 - Alta      | 4
+P3 - Media     | 29
+P4 - Bassa     | 154
+
+Scanner   | Esito    | Finding | Note
+----------+----------+---------+----------------------------------------------
+sistema   | eseguito | 1       |
+software  | eseguito | 149     |
+rete      | eseguito | 55      |
+hardening | eseguito | 4       |
+privesc   | eseguito | 0       | nessuna configurazione di escalation evidente
+
+Rete: 80 porte in ascolto, di cui 25 solo su localhost e 55 legate a interfacce di rete (55 effettivamente
+permesse dal firewall sul profilo attivo). IP pubblico diretto: no.
+
+Finding validati: 188. Scartati dalla validazione: 0.
+
+
+
+ESPOSIZIONE DI RETE (PORTE E ACCESSI DALLA RETE)
+------------------------------------------------
+Categoria della rete attiva: private. Profilo firewall attivo: Private. Profili firewall disattivati: nessuno.
+IP pubblico diretto sull'interfaccia: no.
+
+Interfaccia              | IP                           | Famiglia | Tipo
+-------------------------+------------------------------+----------+--------
+VMware Network Adapte... | fe80::93eb:3527:4e91:695d%21 | IPv6     | privato
+VMware Network Adapte... | fe80::e7c6:3a36:edb7:7b85%20 | IPv6     | privato
+Wi-Fi                    | fe80::573f:ec63:8562:6bec%22 | IPv6     | privato
+Ethernet 3               | fe80::67d3:bd74:1bea:d3cc%11 | IPv6     | privato
+Loopback Pseudo-Inter... | ::1                          | IPv6     | privato
+VMware Network Adapte... | 192.168.174.1                | IPv4     | privato
+VMware Network Adapte... | 192.168.159.1                | IPv4     | privato
+Wi-Fi                    | 192.168.1.92                 | IPv4     | privato
+Ethernet 3               | 192.168.56.1                 | IPv4     | privato
+Loopback Pseudo-Inter... | 127.0.0.1                    | IPv4     | privato
+
+Nota metodologica: l'esposizione qui sotto e' stimata DALL'INTERNO (bind + firewall + tipo di IP). La
+raggiungibilita' reale da Internet va confermata da un host esterno (Fase A / port-check).
+
+Prio | Proto/Porta | Servizio              | Processo     | Bind                  | FW | Stato di rete
+-----+-------------+-----------------------+--------------+-----------------------+----+----------------------
+P1   | TCP/445     | SMB (condivisione     | System       | tutte_le_interfacce   | si | raggiungibile dalla
+     |             | file)                 |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P2   | TCP/135     | RPC Endpoint Mapper   | svchost      | tutte_le_interfacce   | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P2   | TCP/139     | NetBIOS Session (SMB  | System       | interfaccia_specifica | si | raggiungibile dalla
+     |             | le...                 |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P2   | UDP/137     | NetBIOS Name Service  | System       | interfaccia_specifica | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P2   | UDP/138     | NetBIOS Datagram      | System       | interfaccia_specifica | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | TCP/3240    | -                     | usbipd       | tutte_le_interfacce   | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | TCP/49664   | -                     | lsass        | tutte_le_interfacce   | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | TCP/49665   | -                     | wininit      | tutte_le_interfacce   | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | TCP/49666   | -                     | svchost      | tutte_le_interfacce   | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | TCP/49667   | -                     | svchost      | tutte_le_interfacce   | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | TCP/49668   | -                     | spoolsv      | tutte_le_interfacce   | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | TCP/49669   | -                     | services     | tutte_le_interfacce   | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | TCP/5357    | WSDAPI (dispositivi   | System       | tutte_le_interfacce   | si | raggiungibile dalla
+     |             | di ...                |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | TCP/902     | -                     | vmware-authd | tutte_le_interfacce   | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | TCP/912     | -                     | vmware-authd | tutte_le_interfacce   | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | UDP/1900    | SSDP / UPnP           | svchost      | interfaccia_specifica | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | UDP/5050    | -                     | svchost      | tutte_le_interfacce   | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | UDP/5353    | mDNS                  | brave        | tutte_le_interfacce   | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | UDP/5353    | mDNS                  | svchost      | tutte_le_interfacce   | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | UDP/5355    | LLMNR                 | svchost      | tutte_le_interfacce   | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | UDP/55416   | -                     | svchost      | tutte_le_interfacce   | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | UDP/56661   | -                     | svchost      | interfaccia_specifica | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | UDP/56662   | -                     | svchost      | interfaccia_specifica | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | UDP/56663   | -                     | svchost      | interfaccia_specifica | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | UDP/56664   | -                     | svchost      | interfaccia_specifica | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | UDP/57274   | -                     | svchost      | tutte_le_interfacce   | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | UDP/57319   | -                     | brave        | tutte_le_interfacce   | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | UDP/59441   | -                     | brave        | tutte_le_interfacce   | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | UDP/63333   | -                     | brave        | tutte_le_interfacce   | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | UDP/64929   | -                     | svchost      | tutte_le_interfacce   | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P3   | UDP/64930   | -                     | svchost      | tutte_le_interfacce   | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P4   | TCP/5040    | Connected Devices     | svchost      | tutte_le_interfacce   | si | raggiungibile dalla
+     |             | Platform              |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P4   | TCP/7680    | Delivery Optimization | svchost      | tutte_le_interfacce   | si | raggiungibile dalla
+     |             | (...                  |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+P4   | UDP/3702    | WS-Discovery          | svchost      | tutte_le_interfacce   | si | raggiungibile dalla
+     |             |                       |              |                       |    | rete locale: il
+     |             |                       |              |                       |    | firewall la consente
+     |             |                       |              |                       |    | ...
+
+
+
+GRIGLIA DI PRIORITA' DI INTERVENTO
+----------------------------------
+P1 immediata, P2 alta, P3 media, P4 bassa. Ordinata dalla piu' urgente.
+
+Prio | Componente           | Versione         | CVE | CVSS | EPSS | KEV | Stato          | Azione
+-----+----------------------+------------------+-----+------+------+-----+----------------+-------------------
+P1   | TCP 445 (System)     |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | System debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vinc...
+P2   | TCP 135 (svchost)    |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | svchost debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vin...
+P2   | TCP 139 (System)     |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | System debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vinc...
+P2   | UDP 137 (System)     |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | System debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vinc...
+P2   | UDP 138 (System)     |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | System debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vinc...
+P3   | Configurazione       |                  | -   | -    | -    | no  | non_verificata | Attivare Secure
+     |                      |                  |     |      |      |     |                | Boot nel firmware
+     |                      |                  |     |      |      |     |                | UEFI, se
+     |                      |                  |     |      |      |     |                | supportato.
+P3   | Configurazione       |                  | -   | -    | -    | no  | non_verificata | Attivare la
+     |                      |                  |     |      |      |     |                | Crittografia
+     |                      |                  |     |      |      |     |                | dispositivo o
+     |                      |                  |     |      |      |     |                | BitLocker sul
+     |                      |                  |     |      |      |     |                | disco di sistema.
+P3   | Configurazione       |                  | -   | -    | -    | no  | non_verificata | Disattivare LLMNR
+     |                      |                  |     |      |      |     |                | via policy (Enable
+     |                      |                  |     |      |      |     |                | Multicast=0) per
+     |                      |                  |     |      |      |     |                | evitare il
+     |                      |                  |     |      |      |     |                | poisoning dei
+     |                      |                  |     |      |      |     |                | nomi.
+P3   | TCP 3240 (usbipd)    |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | usbipd debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vinc...
+P3   | TCP 49664 (lsass)    |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | lsass debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vinco...
+P3   | TCP 49665 (wininit)  |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | wininit debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vin...
+P3   | TCP 49666 (svchost)  |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | svchost debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vin...
+P3   | TCP 49667 (svchost)  |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | svchost debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vin...
+P3   | TCP 49668 (spoolsv)  |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | spoolsv debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vin...
+P3   | TCP 49669 (services) |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | services debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vi...
+P3   | TCP 5357 (System)    |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | System debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vinc...
+P3   | TCP 902 (vmware-     |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     | authd)               |                  |     |      |      |     |                | vmware-authd debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale...
+P3   | TCP 912 (vmware-     |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     | authd)               |                  |     |      |      |     |                | vmware-authd debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale...
+P3   | UDP 1900 (svchost)   |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | svchost debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vin...
+P3   | UDP 5050 (svchost)   |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | svchost debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vin...
+P3   | UDP 5353 (brave)     |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | brave debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vinco...
+P3   | UDP 5353 (svchost)   |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | svchost debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vin...
+P3   | UDP 5355 (svchost)   |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | svchost debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vin...
+P3   | UDP 55416 (svchost)  |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | svchost debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vin...
+P3   | UDP 56661 (svchost)  |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | svchost debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vin...
+P3   | UDP 56662 (svchost)  |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | svchost debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vin...
+P3   | UDP 56663 (svchost)  |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | svchost debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vin...
+P3   | UDP 56664 (svchost)  |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | svchost debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vin...
+P3   | UDP 57274 (svchost)  |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | svchost debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vin...
+P3   | UDP 57319 (brave)    |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | brave debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vinco...
+P3   | UDP 59441 (brave)    |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | brave debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vinco...
+P3   | UDP 63333 (brave)    |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | brave debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vinco...
+P3   | UDP 64929 (svchost)  |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | svchost debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vin...
+P3   | UDP 64930 (svchost)  |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | svchost debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vin...
+P4   | Adobe Flash Player   | 9.0.115.0        | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | ActiveX              |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Configurazione       |                  | -   | -    | -    | no  | non_verificata | Attivare lo
+     |                      |                  |     |      |      |     |                | ScriptBlock
+     |                      |                  |     |      |      |     |                | Logging di
+     |                      |                  |     |      |      |     |                | PowerShell per
+     |                      |                  |     |      |      |     |                | tracciare comandi
+     |                      |                  |     |      |      |     |                | sospetti.
+P4   | Google Chrome        | 155.0.8059.85    | -   | -    | -    | no  | non_verificata | Verificare che sia
+     |                      |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Microsoft Edge       | 155.0.4283.62    | -   | -    | -    | no  | non_verificata | Verificare che sia
+     |                      |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Microsoft Edge       | 155.0.4283.62    | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | WebView2 Run...      |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Microsoft Visual C++ | 14.51.36247      | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | 2022 X...            |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Microsoft Visual C++ | 14.51.36247      | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | 2022 X...            |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Microsoft Visual C++ | 14.51.36247      | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | 2022 X...            |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Microsoft Visual C++ | 14.51.36247      | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | 2022 X...            |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Microsoft Visual C++ | 14.51.36247      | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | 2022 X...            |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Microsoft Visual C++ | 14.51.36247      | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | 2022 X...            |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Microsoft Visual C++ | 14.51.36247.0    | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | v14 Re...            |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Microsoft Visual C++ | 14.51.36247.0    | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | v14 Re...            |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Node.js              | 24.18.0          | -   | -    | -    | no  | non_verificata | Verificare che sia
+     |                      |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Python 3.12.10       | 3.12.10150.0     | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | (64-bit)             |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Python 3.12.10 Add   | 3.12.10150.0     | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | to Path ...          |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Python 3.12.10 Core  | 3.12.10150.0     | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | Interpr...           |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Python 3.12.10       | 3.12.10150.0     | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | Development ...      |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Python 3.12.10       | 3.12.10150.0     | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | Documentatio...      |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Python 3.12.10       | 3.12.10150.0     | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | Executables ...      |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Python 3.12.10       | 3.12.10150.0     | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | Standard Lib...      |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Python 3.12.10       | 3.12.10150.0     | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | Tcl/Tk Suppo...      |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Python 3.12.10 Test  | 3.12.10150.0     | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | Suite (...           |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Python 3.12.10 pip   | 3.12.10150.0     | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | Bootstra...          |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Python 3.14.6        | 3.14.6150.0      | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | (64-bit)             |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Python 3.14.6 Add to | 3.14.6150.0      | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | Path (...            |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Python 3.14.6 Core   | 3.14.6150.0      | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | Interpre...          |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Python 3.14.6        | 3.14.6150.0      | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | Development L...     |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Python 3.14.6        | 3.14.6150.0      | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | Documentation...     |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Python 3.14.6        | 3.14.6150.0      | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | Executables (...     |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Python 3.14.6        | 3.14.6150.0      | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | Standard Libr...     |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Python 3.14.6 Tcl/Tk | 3.14.6150.0      | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | Suppor...            |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Python 3.14.6 Test   | 3.14.6150.0      | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | Suite (6...          |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Python 3.14.6 pip    | 3.14.6150.0      | -   | -    | -    | no  | non_verificata | Verificare che sia
+     | Bootstrap...         |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Python Launcher      | 3.14.6150.0      | -   | -    | -    | no  | non_verificata | Verificare che sia
+     |                      |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | TCP 5040 (svchost)   |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | svchost debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vin...
+P4   | TCP 7680 (svchost)   |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | svchost debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vin...
+P4   | UDP 3702 (svchost)   |                  | -   | -    | -    | no  | non_verificata | Verificare che
+     |                      |                  |     |      |      |     |                | svchost debba
+     |                      |                  |     |      |      |     |                | davvero ascoltare
+     |                      |                  |     |      |      |     |                | sulla rete. Se
+     |                      |                  |     |      |      |     |                | serve solo in
+     |                      |                  |     |      |      |     |                | locale, vin...
+P4   | Windows Update       |                  | -   | -    | -    | no  | non_verificata | Eseguire Windows
+     |                      |                  |     |      |      |     |                | Update e
+     |                      |                  |     |      |      |     |                | installare gli
+     |                      |                  |     |      |      |     |                | aggiornamenti in
+     |                      |                  |     |      |      |     |                | sospeso
+P4   | Wireshark 4.6.7 x64  | 4.6.7            | -   | -    | -    | no  | non_verificata | Verificare che sia
+     |                      |                  |     |      |      |     |                | all'ultima
+     |                      |                  |     |      |      |     |                | versione e
+     |                      |                  |     |      |      |     |                | aggiornarlo dal
+     |                      |                  |     |      |      |     |                | fornitore
+P4   | Application Verifier | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | x64 Ex...            |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Application Verifier | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | x64 Ex...            |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | ArtCraft Launcher    | 0.5.1            | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Assistente per       | 1.4.19041.6448   | -   | -    | -    | no  | non_verificata | Verificare
+     | l'installazi...      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Brave                | 155.1.97.59      | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Copilot              | 155.0.4283.62    | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | DB Browser for       | 3.13.1           | -   | -    | -    | no  | non_verificata | Verificare
+     | SQLite               |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | DeckCraft            | 0.8.0            | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | DesignCraft          | 0.9.0            | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | DesignCraft (Craft   | 0.9.0            | -   | -    | -    | no  | non_verificata | Verificare
+     | Apps)                |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | FFmpeg               | 9.0.2            | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | FilmCraft            | 0.9.0            | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | GNS3                 | 2.2.61           | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Git                  | 2.55.0.4         | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | GitHub Desktop       | 3.6.2            | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | GridCraft            | 0.8.0            | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | HP Support Solutions | 13.0.1.131       | -   | -    | -    | no  | non_verificata | Verificare
+     | Framework            |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Imperivm Civitas III |                  | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Kimi                 | 3.2.15           | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Kits Configuration   | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Installer            |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | LibreOffice 26.2.5.2 | 26.2.5.2         | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | MSI Development      | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Tools                |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Microsoft OneDrive   | 26.183.0920.0005 | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Microsoft Visual     | 1.142.0          | -   | -    | -    | no  | non_verificata | Verificare
+     | Studio Code          |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Microsoft Visual     | 4.7.25.22189     | -   | -    | -    | no  | non_verificata | Verificare
+     | Studio Ins...        |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Microsoft Visual     | 4.7.7.8087       | -   | -    | -    | no  | non_verificata | Verificare
+     | Studio Set...        |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Microsoft Visual     | 4.7.7.8087       | -   | -    | -    | no  | non_verificata | Verificare
+     | Studio Set...        |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Microsoft Windows    |                  | -   | -    | -    | no  | non_verificata | Verificare
+     | Applicati...         |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Npcap                | 1.78             | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Ollama version       | 0.40.6           | -   | -    | -    | no  | non_verificata | Verificare
+     | 0.40.6               |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Oracle VirtualBox    | 7.2.6            | -   | -    | -    | no  | non_verificata | Verificare
+     | 7.2.6                |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | PdfCraft             | 0.9.0            | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | PhotoCraft           | 0.10.0           | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | RipGrep MSVC         | 15.2.0           | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | SDK ARM64 Additions  | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | SDK ARM64            | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Redistributables     |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Samsung USB Driver   | 1.9.5.0          | -   | -    | -    | no  | non_verificata | Verificare
+     | for Mobi...          |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Sandboxie-Plus       | 1.17.9           | -   | -    | -    | no  | non_verificata | Verificare
+     | v1.17.9              |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Smart Switch Service | 5.0.49.0         | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | SoundCraft           | 0.8.0            | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Telegram Desktop     | 7.2.9            | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Universal CRT        | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Extension SDK        |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Universal CRT        | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Headers Libra...     |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Universal CRT        | 10.0.26624       | -   | -    | -    | no  | non_verificata | Verificare
+     | Redistributable      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Universal CRT        | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Redistributable      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Universal CRT Tools  | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | x64                  |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Universal CRT Tools  | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | x86                  |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Universal General    | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | MIDI DLS ...         |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | VMware Workstation   | 17.0.0           | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Visual Studio Build  | 18.7.3           | -   | -    | -    | no  | non_verificata | Verificare
+     | Tools 2026           |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | WinAppDeploy         | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | WinRT Intellisense   | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Desktop ...          |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | WinRT Intellisense   | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Desktop ...          |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | WinRT Intellisense   | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | IoT - Ot...          |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | WinRT Intellisense   | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | IoT - en-us          |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | WinRT Intellisense   | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Mobile -...          |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | WinRT Intellisense   | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | PPI - Ot...          |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | WinRT Intellisense   | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | PPI - en-us          |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | WinRT Intellisense   | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | UAP - Ot...          |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | WinRT Intellisense   | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | UAP - en-us          |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows App          | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Certification K...   |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows App          | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Certification K...   |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows App          | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Certification K...   |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows App          | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Certification K...   |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows Desktop      | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Extension SDK        |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows Desktop      | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Extension S...       |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows IoT          | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Extension SDK        |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows IoT          | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Extension SDK C...   |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows Mobile       | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Extension SDK        |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows Mobile       | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Extension SD...      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK          | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK ARM64    | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Desktop T...         |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK AddOn    | 10.1.0.0         | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK Desktop  | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Headers...           |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK Desktop  | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Headers...           |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK Desktop  | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Headers...           |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK Desktop  | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Libs arm64           |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK Desktop  | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Libs x64             |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK Desktop  | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Libs x86             |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK Desktop  | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Tools a...           |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK Desktop  | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Tools x64            |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK Desktop  | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Tools x86            |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK DirectX  | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | x64 Remote           |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK DirectX  | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | x86 Remote           |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK EULA     | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK Facade   | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Windows ...          |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK Modern   | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Non-Vers...          |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK Modern   | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Versione...          |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK          | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | OnecoreUap Head...   |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK          | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | OnecoreUap Head...   |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK          | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | OnecoreUap Head...   |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK          | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Redistributables     |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK Signing  | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Tools                |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK for      | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Windows Sto...       |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK for      | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Windows Sto...       |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK for      | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Windows Sto...       |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK for      | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Windows Sto...       |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK for      | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Windows Sto...       |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK for      | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Windows Sto...       |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK for      | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Windows Sto...       |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK for      | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Windows Sto...       |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows SDK for      | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Windows Sto...       |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows Software     | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Developmen...        |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows Subsystem    | 2.7.14.0         | -   | -    | -    | no  | non_verificata | Verificare
+     | for Linux            |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows Team         | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Extension SDK        |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | Windows Team         | 10.1.26100.8249  | -   | -    | -    | no  | non_verificata | Verificare
+     | Extension SDK ...    |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | WordCraft            | 0.8.0            | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | qBittorrent          | 5.2.3            | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | usbipd-win           | 5.3.0            | -   | -    | -    | no  | non_verificata | Verificare
+     |                      |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | vcpp_crt.redist.clic | 14.51.36247      | -   | -    | -    | no  | non_verificata | Verificare
+     | konce                |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | vs_FileTracker_Singl | 18.7.11811       | -   | -    | -    | no  | non_verificata | Verificare
+     | eton                 |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | vs_githubprotocolhan | 18.7.11811       | -   | -    | -    | no  | non_verificata | Verificare
+     | dlermsi              |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | vs_vswebprotocolsele | 18.7.11811       | -   | -    | -    | no  | non_verificata | Verificare
+     | ctormsi              |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+P4   | vs_vswebprotocolsele | 18.7.11811       | -   | -    | -    | no  | non_verificata | Verificare
+     | ctormsires           |                  |     |      |      |     |                | periodicamente la
+     |                      |                  |     |      |      |     |                | presenza di
+     |                      |                  |     |      |      |     |                | aggiornamenti
+
+
+
+DETTAGLIO DEI FINDING (P1-P3)
+-----------------------------
+Gruppo 1
+
+Porta TCP/445 SMB (condivisione file) in ascolto - System
+
+Porta TCP/445 SMB (condivisione file) in ascolto - System: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P1 - Immediata - senza CVE: priorita' dalla severita' (critical)
+  - Fonti: rete  |  Stato: non_verificata
+
+Porta TCP/135 RPC Endpoint Mapper in ascolto - svchost
+
+Porta TCP/135 RPC Endpoint Mapper in ascolto - svchost: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P2 - Alta - senza CVE: priorita' dalla severita' (high)
+  - Fonti: rete  |  Stato: non_verificata
+
+Porta TCP/139 NetBIOS Session (SMB legacy) in ascolto - System
+
+Porta TCP/139 NetBIOS Session (SMB legacy) in ascolto - System: segnalazione senza CVE associata (fonte:
+rete).
+
+  - Priorita': P2 - Alta - senza CVE: priorita' dalla severita' (high)
+  - Fonti: rete  |  Stato: non_verificata
+
+Gruppo 2
+
+Porta UDP/137 NetBIOS Name Service in ascolto - System
+
+Porta UDP/137 NetBIOS Name Service in ascolto - System: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P2 - Alta - senza CVE: priorita' dalla severita' (high)
+  - Fonti: rete  |  Stato: non_verificata
+
+Porta UDP/138 NetBIOS Datagram in ascolto - System
+
+Porta UDP/138 NetBIOS Datagram in ascolto - System: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P2 - Alta - senza CVE: priorita' dalla severita' (high)
+  - Fonti: rete  |  Stato: non_verificata
+
+Secure Boot disattivato
+
+Secure Boot disattivato: segnalazione senza CVE associata (fonte: hardening).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: hardening  |  Stato: non_verificata
+
+Gruppo 3
+
+Disco di sistema non cifrato
+
+Disco di sistema non cifrato: segnalazione senza CVE associata (fonte: hardening).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: hardening  |  Stato: non_verificata
+
+LLMNR non esplicitamente disattivato
+
+LLMNR non esplicitamente disattivato: segnalazione senza CVE associata (fonte: hardening).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: hardening  |  Stato: non_verificata
+
+Porta TCP/3240 in ascolto - usbipd
+
+Porta TCP/3240 in ascolto - usbipd: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Gruppo 4
+
+Porta TCP/49664 in ascolto - lsass
+
+Porta TCP/49664 in ascolto - lsass: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Porta TCP/49665 in ascolto - wininit
+
+Porta TCP/49665 in ascolto - wininit: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Porta TCP/49666 in ascolto - svchost
+
+Porta TCP/49666 in ascolto - svchost: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Gruppo 5
+
+Porta TCP/49667 in ascolto - svchost
+
+Porta TCP/49667 in ascolto - svchost: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Porta TCP/49668 in ascolto - spoolsv
+
+Porta TCP/49668 in ascolto - spoolsv: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Porta TCP/49669 in ascolto - services
+
+Porta TCP/49669 in ascolto - services: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Gruppo 6
+
+Porta TCP/5357 WSDAPI (dispositivi di rete) in ascolto - System
+
+Porta TCP/5357 WSDAPI (dispositivi di rete) in ascolto - System: segnalazione senza CVE associata (fonte:
+rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Porta TCP/902 in ascolto - vmware-authd
+
+Porta TCP/902 in ascolto - vmware-authd: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Porta TCP/912 in ascolto - vmware-authd
+
+Porta TCP/912 in ascolto - vmware-authd: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Gruppo 7
+
+Porta UDP/1900 SSDP / UPnP in ascolto - svchost
+
+Porta UDP/1900 SSDP / UPnP in ascolto - svchost: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Porta UDP/5050 in ascolto - svchost
+
+Porta UDP/5050 in ascolto - svchost: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Porta UDP/5353 mDNS in ascolto - brave
+
+Porta UDP/5353 mDNS in ascolto - brave: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Gruppo 8
+
+Porta UDP/5353 mDNS in ascolto - svchost
+
+Porta UDP/5353 mDNS in ascolto - svchost: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Porta UDP/5355 LLMNR in ascolto - svchost
+
+Porta UDP/5355 LLMNR in ascolto - svchost: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Porta UDP/55416 in ascolto - svchost
+
+Porta UDP/55416 in ascolto - svchost: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Gruppo 9
+
+Porta UDP/56661 in ascolto - svchost
+
+Porta UDP/56661 in ascolto - svchost: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Porta UDP/56662 in ascolto - svchost
+
+Porta UDP/56662 in ascolto - svchost: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Porta UDP/56663 in ascolto - svchost
+
+Porta UDP/56663 in ascolto - svchost: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Gruppo 10
+
+Porta UDP/56664 in ascolto - svchost
+
+Porta UDP/56664 in ascolto - svchost: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Porta UDP/57274 in ascolto - svchost
+
+Porta UDP/57274 in ascolto - svchost: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Porta UDP/57319 in ascolto - brave
+
+Porta UDP/57319 in ascolto - brave: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Gruppo 11
+
+Porta UDP/59441 in ascolto - brave
+
+Porta UDP/59441 in ascolto - brave: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Porta UDP/63333 in ascolto - brave
+
+Porta UDP/63333 in ascolto - brave: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Porta UDP/64929 in ascolto - svchost
+
+Porta UDP/64929 in ascolto - svchost: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+Gruppo 12
+
+Porta UDP/64930 in ascolto - svchost
+
+Porta UDP/64930 in ascolto - svchost: segnalazione senza CVE associata (fonte: rete).
+
+  - Priorita': P3 - Media - senza CVE: priorita' dalla severita' (medium)
+  - Fonti: rete  |  Stato: non_verificata
+
+154 finding P4 non sono dettagliati qui: vedi la griglia di priorita'.
+
+
+
+HARDENING E CONFIGURAZIONE
+--------------------------
+Ambito    | Problema                                   | Gravita' | Rimedio
+----------+--------------------------------------------+----------+-------------------------------------------
+hardening | Secure Boot disattivato                    | medium   | Attivare Secure Boot nel firmware UEFI, se
+          |                                            |          | supportato.
+hardening | Disco di sistema non cifrato               | medium   | Attivare la Crittografia dispositivo o
+          |                                            |          | BitLocker sul disco di sistema.
+hardening | LLMNR non esplicitamente disattivato       | medium   | Disattivare LLMNR via policy
+          |                                            |          | (EnableMulticast=0) per evitare il poi...
+hardening | Logging ScriptBlock di PowerShell non      | low      | Attivare lo ScriptBlock Logging di
+          | attivo                                     |          | PowerShell per tracciare comandi...
+
+
+
+NOTE E LIMITI
+-------------
+  - L'esposizione di rete e' stimata dall'interno (bind + firewall + tipo di IP): la conferma da Internet
+    richiede una verifica esterna (Fase A).
+  - I CVE affidabili su Windows provengono dagli aggiornamenti mancanti (Windows Update); l'inventario del
+    software elenca i programmi ma non ne deduce i CVE per evitare falsi positivi.
